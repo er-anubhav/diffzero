@@ -16,6 +16,27 @@
 
 > **Private beta candidate.** Linux is the tested target; Windows support is not yet validated. Public distribution is pending naming clearance and release validation. Developed under the working name DiffZero, formerly OrbitDiff.
 
+## See DiffZero in action
+
+<p align="center">
+  <img src="docs/assets/demo.gif" alt="DiffZero desktop demonstration — compare two folders, inspect side-by-side diffs, and open Live Watch" width="880">
+</p>
+
+### Desktop comparison workspace
+Browse differences by folder or flat path, filter by **Added**, **Removed**, or **Edited**, and search relative paths instantly.
+
+![DiffZero desktop comparison workspace](docs/assets/desktop-workspace.png)
+
+### Side-by-side file differences
+Inspect bounded UTF-8 text differences side by side with line numbers and clear read-only indicators.
+
+![DiffZero side-by-side file differences](docs/assets/side-by-side-diff.png)
+
+### Live monitoring in action
+Track live counts in the background on Linux via native filesystem watches (`inotify`) without rescanning the entire tree.
+
+![DiffZero live monitoring](docs/assets/live-monitoring.png)
+
 ## Why DiffZero?
 
 Comparing the same large directory trees repeatedly should not require reading all the same bytes every time. DiffZero combines exact one-shot comparison with opt-in metadata-assisted caching and an event-driven live index. Use the native desktop interface for exploration, or the CLI for scripts and automation.
