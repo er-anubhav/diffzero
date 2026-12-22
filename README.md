@@ -43,14 +43,25 @@ These are historical results from specific workloads on one Linux laptop, not in
 
 ## Install on Linux
 
-No public download has been published yet. Build the Debian package from this source using the instructions in [RELEASE.md](RELEASE.md). On the tested x86-64 installation, the package and launch commands are:
+Download the **AppImage** or **Debian package** from [GitHub Releases](https://github.com/er-anubhav/diffzero/releases/tag/v1.0.0-beta.2):
 
-```sh
-sudo apt install './dist/diffzero-beta_1.0.0~beta.2_amd64.deb'
-diffzero-desktop-beta
-```
+- **AppImage (x86-64):**
+  ```sh
+  chmod +x DiffZero-1.0.0-beta.2-x86_64.AppImage
+  ./DiffZero-1.0.0-beta.2-x86_64.AppImage
+  ```
+- **Debian / Ubuntu (`.deb`):**
+  ```sh
+  sudo apt install ./diffzero-beta_1.0.0.beta.2_amd64.deb
+  diffzero-desktop-beta
+  ```
 
 Or launch **DiffZero Beta** from the application menu. The installed CLI is `diffzero-beta`; the source-built executable is `diffzero`. Existing OrbitDiff installations are not overwritten.
+
+- **Docker CLI (`ghcr.io`):**
+  ```sh
+  docker run --rm -v /path/to/left:/left:ro -v /path/to/right:/right:ro ghcr.io/er-anubhav/diffzero:latest /left /right
+  ```
 
 ## Build from source
 
