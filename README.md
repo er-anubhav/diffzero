@@ -14,7 +14,9 @@
   <img alt="License" src="https://img.shields.io/badge/license-MIT-A855F7">
 </p>
 
-> **Private beta candidate.** Linux is the tested target; Windows support is not yet validated. Public distribution is pending naming clearance and release validation. Developed under the working name DiffZero, formerly OrbitDiff.
+> **Public Beta · v1.0.0-beta.2**
+>
+> DiffZero is available for Linux. Windows support is experimental. Feedback, bug reports and contributions are welcome.
 
 ## See DiffZero in action
 
@@ -51,16 +53,18 @@ Comparing the same large directory trees repeatedly should not require reading a
 
 ## Performance at a glance
 
-| Historical workload | Result |
-|---|---:|
-| Cached comparison of unchanged 8 GiB dataset vs GNU diff | 4,091× ratio of median times |
-| Nested edit in 100K indexed file pairs | 2.44 ms median live update |
-| Live session query, 100K file pairs | 0.632 ms median |
-| Streaming summary, mostly unmatched ~421K entries | 210.60 ms median |
-| Streaming peak resident memory, separate run | 3.06 MiB |
-| Checkpoint-assisted 8 GiB restart, one changed pair | 24.33× median paired speedup |
+In one historical benchmark on an Intel i5-1135G7 Linux laptop, GNU `diff` took 7.44 seconds to compare an unchanged 8 GiB dataset. DiffZero completed a repeat comparison in 1.82 milliseconds using its verified cache (a fresh full comparison without caching took 3.73 seconds).
 
-These are historical results from specific workloads on one Linux laptop, not independent measurements of beta.2. Cached comparisons and live queries do different work from fresh byte comparisons. See [benchmark methodology and limitations](docs/BENCHMARKS.md) for baselines, commands and exact timings.
+| Historical workload | Baseline | DiffZero | Notes |
+|---|---:|---:|---|
+| 8 GiB full comparison (unchanged) | GNU `diff` 7,441 ms | 3,730 ms | Fresh scan, no persistent cache (~1.99×) |
+| 8 GiB repeat comparison (unchanged) | GNU `diff` 7,441 ms | 1.82 ms | Reuses verified metadata cache |
+| 100K nested pairs, 10 edits | DiffZero v0.6.1 1,138.74 ms | 2.44 ms | v0.7 path index (not a paired A/B) |
+| 8 GiB checkpoint restart, 1 changed pair | Exact restart 3,635 ms | 152 ms | Metadata-assisted restart (24.33× paired) |
+| Live session query, 100K indexed pairs | — | 0.632 ms | CLI startup + IPC; no filesystem scan |
+| Streaming summary, ~421K mostly unmatched | DiffZero v0.3 443.41 ms | 210.60 ms | 3.06 MiB peak RSS in separate run |
+
+These are historical results from specific workloads on one Linux laptop, not independent measurements of `v1.0.0-beta.2`. Cached comparisons, checkpoints, and live queries do different work from fresh byte comparisons. See [benchmark methodology and limitations](docs/BENCHMARKS.md) for datasets, commands, and reporting rules.
 
 ## Install on Linux
 
