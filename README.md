@@ -39,6 +39,13 @@ Track live counts in the background on Linux via native filesystem watches (`ino
 
 ![DiffZero live monitoring](docs/assets/live-monitoring.png)
 
+### Light & dark themes
+Start comparisons from a clean two-panel home screen in either light or dark mode.
+
+| Light mode | Dark mode |
+|---|---|
+| ![DiffZero light mode](docs/assets/diffzero-light.png) | ![DiffZero dark mode](docs/assets/diffzero-dark.png) |
+
 ## Why DiffZero?
 
 Comparing the same large directory trees repeatedly should not require reading all the same bytes every time. DiffZero combines exact one-shot comparison with opt-in metadata-assisted caching and an event-driven live index. Use the native desktop interface for exploration, or the CLI for scripts and automation.
