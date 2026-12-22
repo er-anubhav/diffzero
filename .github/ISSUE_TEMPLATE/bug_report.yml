@@ -1,0 +1,56 @@
+name: Bug Report
+description: Report a bug in DiffZero CLI, Desktop UI, or Live Watch
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please use disposable/synthetic directories in examples and do not paste private filenames or personal paths.
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - CLI engine (`diffzero`)
+        - Desktop UI (`diffzero-desktop`)
+        - Live Watch / Background sessions
+        - Packaging (`.deb` / `AppImage`)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: DiffZero Version
+      placeholder: "e.g., 1.0.0-beta.2"
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: OS & Filesystem
+      placeholder: "e.g., Ubuntu 24.04 x86_64, ext4"
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to Reproduce
+      description: Minimal reproducible command or UI steps using disposable folders.
+      placeholder: |
+        1. Create disposable directories `left/` and `right/`
+        2. Run `diffzero ./left ./right`
+        3. Observe output / exit code
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs. Actual Behavior
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Sanitized Logs / Output
+      render: shell
