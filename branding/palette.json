@@ -1,0 +1,13 @@
+{
+  "primary": "#3B82F6",
+  "secondary": "#A855F7",
+  "accent": "#06B6D4",
+  "dark_surface": "#0B1220",
+  "light_surface": "#F9FAFC",
+  "text_on_dark": "#F3F5F7",
+  "status": {
+    "added": "#64CF9B",
+    "removed": "#F89191",
+    "modified": "#F0BD66"
+  }
+}

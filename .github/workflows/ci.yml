@@ -1,0 +1,47 @@
+name: Rust CI
+on: [push, pull_request]
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo test
+      - run: cargo build --release
+      - name: Linux background session lifecycle
+        if: runner.os == 'Linux'
+        run: python3 benchmarks/manager.py
+      - name: Linux recent event preview
+        if: runner.os == 'Linux'
+        run: python3 benchmarks/recent_events.py
+
+  desktop:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Linux native desktop dependencies
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y pkg-config libgl1-mesa-dev libegl1-mesa-dev libxkbcommon-dev libwayland-dev libx11-dev libxcursor-dev libxi-dev libxrandr-dev
+      - run: cargo test --manifest-path desktop/Cargo.toml
+      - run: cargo build --release --manifest-path desktop/Cargo.toml
+      - name: Linux beta package and smoke test
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get install -y dpkg-dev desktop-file-utils
+          cargo build --release
+          desktop-file-validate packaging/diffzero-beta.desktop
+          python3 packaging/build-deb.py
+          python3 packaging/smoke-deb.py dist/*.deb
+      - name: Upload Linux beta package
+        if: runner.os == 'Linux'
+        uses: actions/upload-artifact@v4
+        with:
+          name: diffzero-linux-beta-deb
+          path: dist/*.deb

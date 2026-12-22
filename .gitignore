@@ -1,0 +1,6 @@
+/target/
+*.cache.json
+__pycache__/
+
+/desktop/target/
+/dist/

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=DiffZero Beta
+Comment=Compare directories and monitor changes locally
+Exec=/usr/bin/diffzero-desktop-beta
+Icon=diffzero-beta
+Terminal=false
+Categories=Utility;Development;

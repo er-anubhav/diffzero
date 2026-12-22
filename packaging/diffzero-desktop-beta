@@ -1,0 +1,2 @@
+#!/bin/sh
+exec /usr/lib/diffzero-beta/diffzero-desktop --engine /usr/bin/diffzero-beta

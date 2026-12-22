@@ -1,0 +1,23 @@
+[package]
+name = "diffzero"
+version = "1.0.0-beta.2"
+edition = "2021"
+description = "A fast, cache-aware directory comparison CLI"
+license = "MIT"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+rayon = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tempfile = "3"
+notify = "9.0"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+libc = "0.2"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
